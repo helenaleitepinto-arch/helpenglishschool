@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help English School Advisor</title>
+    <meta name="description" content="AI Advisor for Help English School powered by n8n Advanced RAG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Configuration</h2>
+                <button id="close-settings" class="icon-btn" aria-label="Close Settings">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="webhook-url">n8n Chat Webhook URL</label>
+                    <input type="text" id="webhook-url" placeholder="Enter full URL...">
+                    <small>Default:
+                        https://helenalp-n8n-free.hf.space/webhook/d24d68a9-f48b-4771-9126-65b448079aed/chat</small>
+                </div>
+                <button id="save-settings" class="primary-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="https://ui-avatars.com/api/?name=H+E&background=ea7050&color=fff&rounded=true" alt="Logo"
+                        class="avatar-logo">
+                    <div>
+                        <h1 class="app-title">Help English</h1>
+                        <p class="app-subtitle"><span class="status-dot"></span> AI Advisor</p>
+                    </div>
+                </div>
+                <button id="open-settings" class="icon-btn" aria-label="Open Settings" title="Configure Webhook">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="header-status">
+                <div class="badge-pill">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Context Active. Ask me anything
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <section id="chat-container" class="chat-area" aria-live="polite">
+                <div class="message-wrapper ai">
+                    <div class="message bot-message">
+                        <p>Hello! I'm the AI Advisor for Help English School. How can I assist you today?</p>
+                        <span class="timestamp">Just now</span>
+                    </div>
+                </div>
+                <!-- Typing indicator -- hidden by default -->
+                <div id="typing-indicator" class="typing-container hidden">
+                    <div class="message-wrapper ai">
+                        <div class="message bot-message typing">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="input-area">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="user-input" placeholder="Message..." rows="1" autofocus></textarea>
+                    <button type="submit" id="send-btn" class="send-btn" aria-label="Send Message" disabled>
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
